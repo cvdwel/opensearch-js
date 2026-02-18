@@ -142,9 +142,9 @@ To delete a document, use the `delete` API action. The following code deletes th
 ```javascript 
 await client.delete({index: index, id: 1})
 ```
-By default, the `delete` action is not idempotent. If you try to delete a document that does not exist, or delete the same document twice, you will run into Not Found (404) error. You can make the `delete` action idempotent by setting the `ignore` parameter to `404`:
+By default, the `delete` action is not idempotent. If you try to delete a document that does not exist, or delete the same document twice, you will run into Not Found (404) error. You can make the `delete` action idempotent by setting the `ignore` option to `[404]`:
 ```javascript
-await client.delete({index: index, id: 1, ignore: 404})
+await client.delete({index: index, id: 1}, {ignore: [404]})
 ```
 
 ### Delete multiple documents by query
